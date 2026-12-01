@@ -1,409 +1,266 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#0ea5e9">
-  <title>Portail Scolaire — notes, absences et bulletins PDF pour votre établissement</title>
-  <meta name="description" content="Notes, moyennes, absences, bulletins PDF et actualités : un portail scolaire pour votre établissement. Espaces dédiés direction, professeurs, élèves et parents. Français / Anglais.">
+  <meta name="theme-color" content="#0f2e22">
+  <title>Portail Scolaire ÔÇö notes, absences et bulletins PDF pour les ├®tablissements</title>
+  <meta name="description" content="Notes, absences, bulletins PDF et actualit├®s : un portail pour votre ├®tablissement, avec un espace d├®di├® pour la direction, les professeurs, les ├®l├¿ves et les parents.">
+  <link rel="canonical" href="https://new-project-jp.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Portail Scolaire">
-  <meta property="og:title" content="Portail Scolaire — notes, absences et bulletins PDF">
-  <meta property="og:description" content="Un espace pour la direction, les professeurs, les élèves et les parents de votre établissement.">
+  <meta property="og:title" content="Portail Scolaire ÔÇö notes, absences et bulletins PDF">
+  <meta property="og:description" content="Un espace pour la direction, les professeurs, les ├®l├¿ves et les parents de votre ├®tablissement.">
+  <meta property="og:url" content="https://new-project-jp.vercel.app/">
   <meta property="og:image" content="https://new-project-jp.vercel.app/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/css/modern.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/landing.css">
+  <link rel="stylesheet" href="/css/theme.css">
 </head>
 <body id="top">
-  <div class="public">
-    <!-- ================= NAVIGATION ================= -->
-    <header class="navbar">
-      <div class="container">
-        <a class="navbar-brand" href="#top">
-          <div class="logo-box">PS</div>
-          <div class="name">Portail <span>Scolaire</span></div>
-        </a>
-        <div class="nav-links" id="nav-links">
-          <a href="#top" data-fr="Accueil" data-en="Home">Accueil</a>
-          <a href="#fonctionnalites" data-fr="Fonctionnalités" data-en="Features">Fonctionnalités</a>
-          <a href="#comment-marche" data-fr="Comment ça marche" data-en="How it works">Comment ça marche</a>
-          <a href="#tarifs" data-fr="Tarifs" data-en="Pricing">Tarifs</a>
-          <a href="#securite" data-fr="Sécurité" data-en="Security">Sécurité</a>
-          <a href="#faq" data-fr="FAQ" data-en="FAQ">FAQ</a>
-        </div>
-        <div class="nav-actions">
-          <div data-lang-switch></div>
-          <a class="btn btn-primary" href="#acceder" data-fr="Se connecter" data-en="Sign in">Se connecter</a>
-        </div>
-        <button class="mobile-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-        <div class="scrim" id="scrim"></div>
-      </div>
-    </header>
+<div class="public">
+
+  <!-- ================= NAVIGATION ================= -->
+
+<header class="navbar">
+  <a class="brand" href="#top" style="display:flex;align-items:center;gap:.6rem;text-decoration:none;color:inherit">
+    <div class="logo">PS</div>
+    <span class="name" style="font-weight:800">Portail Scolaire</span>
+  </a>
+  <button class="mobile-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-menu" id="nav-menu">
+    <nav class="nav-links">
+      <a href="#top" data-fr="Accueil" data-en="Home"></a>
+      <a href="#fonctionnalites" data-fr="Fonctionnalit├®s" data-en="Features"></a>
+      <a href="#tarifs" data-fr="Tarifs" data-en="Pricing"></a>
+      <a href="#securite" data-fr="S├®curit├®" data-en="Security"></a>
+      <a href="#faq" data-fr="FAQ" data-en="FAQ"></a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn-login-link" href="#acceder" data-fr="Se connecter" data-en="Sign in"></a>
+      <div data-lang-switch></div>
+    </div>
+  </div>
+</header>
+
+  <main>
     <!-- ================= HERO ================= -->
-    <section class="hero">
-      <div class="hero-bg"></div>
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-content">
-            <span class="badge badge-primary" style="display:inline-flex;align-items:center;gap:0.5rem;margin-bottom:1rem;">
-              🎓 <span data-fr="Déjà des centaines d'écoles équipées" data-en="Hundreds of schools equipped"></span>
-            </span>
-            <h1>
-              <span data-fr="Le portail scolaire de votre établissement." data-en="The school portal for your institution."></span><br>
-              <span data-fr="Notes, moyennes, absences, bulletins PDF et actualités, en un seul endroit." data-en="Grades, averages, attendance, PDF report cards and news, all in one place."></span>
-            </h1>
-            <p class="lead" data-fr="Direction, professeurs, élèves et parents : chacun dispose de son propre espace, accessible sur téléphone, tablette et ordinateur, en français et en anglais." data-en="Administration, teachers, students and parents: each gets their own space, on phone, tablet and computer, in French and English."></p>
-            <div class="hero-cta">
-              <a class="btn btn-primary" id="wa-hero" href="#" target="_blank" rel="noopener" data-fr="Demander une démo (WhatsApp)" data-en="Request a demo (WhatsApp)">Demander une démo</a>
-              <a class="btn btn-outline" href="#acceder" data-fr="Accéder à mon établissement" data-en="Access my school">Accéder à mon établissement</a>
-            </div>
-            <div class="hero-stats mt-2">
-              <div class="hero-stat"><span class="num" id="stat-schools">0</span><span class="lbl" data-fr="établissements" data-en="schools"></span></div>
-              <span class="muted small" style="margin:0 0.25rem;">•</span>
-              <div class="hero-stat"><span class="num" id="stat-students">0</span><span class="lbl" data-fr="élèves suivis" data-en="students"></span></div>
-              <span class="muted small" style="margin:0 0.25rem;">•</span>
-              <div class="hero-stat"><span class="num" id="stat-bulletins">0</span><span class="lbl" data-fr="bulletins générés" data-en="report cards"></span></div>
-            </div>
-            <div class="trust-bar mt-2">
-              <div class="trust-item"><span class="dot"></span><span data-fr="Données isolées par école" data-en="Data isolated per school"></span></div>
-              <div class="trust-item"><span class="dot"></span><span data-fr="Sessions sécurisées" data-en="Secure sessions"></span></div>
-              <div class="trust-item"><span class="dot"></span><span data-fr="Sauvegardes automatiques" data-en="Automatic backups"></span></div>
-            </div>
-          </div>
-          <div class="hero-illustration">
-            <svg viewBox="0 0 700 520" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block;">
-              <defs>
-                <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" style="stop-color:#0ea5e9;stop-opacity:1" />
-                  <stop offset="100%" style="stop-color:#0284c7;stop-opacity:1" />
-                </linearGradient>
-                <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" style="stop-color:#f59e0b;stop-opacity:1" />
-                  <stop offset="100%" style="stop-color:#d97706;stop-opacity:1" />
-                </linearGradient>
-              </defs>
-              <circle cx="560" cy="-60" r="200" fill="#e0f2fe" />
-              <circle cx="640" cy="460" r="180" fill="#fef3c7" />
-              <circle cx="-40" cy="560" r="160" fill="#e0f2fe" />
-              <g transform="translate(60, 180)">
-                <rect x="20" y="140" width="260" height="140" rx="16" fill="#ffffff" stroke="#e2e8f8" stroke-width="2" />
-                <rect x="20" y="140" width="260" height="40" rx="16" fill="#0ea5e9" />
-                <rect x="70" y="160" width="40" height="40" rx="6" fill="#fef3c7" />
-                <rect x="140" y="160" width="40" height="40" rx="6" fill="#fef3c7" />
-                <rect x="210" y="160" width="40" height="40" rx="6" fill="#fef3c7" />
-                <rect x="20" y="210" width="50" height="30" rx="4" fill="#e2e8f8" />
-                <rect x="90" y="210" width="50" height="30" rx="4" fill="#e2e8f8" />
-                <rect x="160" y="210" width="50" height="30" rx="4" fill="#e2e8f8" />
-                <rect x="230" y="210" width="50" height="30" rx="4" fill="#e2e8f8" />
-                <rect x="110" y="260" width="80" height="20" rx="10" fill="#f1f5f9" />
-                <path d="M20,140 L150,60 L280,140 Z" fill="#0f172a" />
-                <path d="M30,138 L150,58 L270,138" fill="none" stroke="#0f172a" stroke-width="3" stroke-linejoin="round" />
-                <circle cx="150" cy="40" r="22" fill="#f59e0b" />
-                <rect x="138" y="62" width="24" height="8" fill="#f59e0b" />
-                <path d="M130,70 Q150,90 170,70" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.9" />
-              </g>
-              <g transform="translate(420, 260)">
-                <rect x="0" y="0" width="160" height="220" rx="24" fill="#ffffff" stroke="#e2e8f8" stroke-width="2" />
-                <rect x="20" y="20" width="120" height="180" rx="12" fill="#0f172a" />
-                <rect x="40" y="40" width="80" height="24" rx="4" fill="#334155" />
-                <rect x="40" y="72" width="100" height="100" rx="8" fill="#e0f2fe" />
-                <circle cx="100" cy="150" r="10" fill="#10b981" />
-                <circle cx="60" cy="150" r="6" fill="#10b981" opacity="0.6" />
-                <circle cx="140" cy="150" r="6" fill="#10b981" opacity="0.6" />
-              </g>
-              <g transform="translate(330, 60)">
-                <rect x="0" y="40" width="80" height="10" fill="#0f172a" />
-                <rect x="25" y="30" width="30" height="30" rx="4" fill="#0f172a" transform="rotate(45 40 45)" />
-                <circle cx="40" y="40" r="4" fill="#f59e0b" />
-              </g>
-              <path d="M40,380 Q80,320 120,380 Q160,320 200,380" fill="none" stroke="#10b981" stroke-width="14" stroke-linecap="round" opacity="0.7" />
-              <path d="M300,400 Q340,340 380,400 Q420,340 460,400" fill="none" stroke="#10b981" stroke-width="14" stroke-linecap="round" opacity="0.5" />
-              <path d="M560,420 Q600,360 640,420 Q680,360 720,420" fill="none" stroke="#10b981" stroke-width="14" stroke-linecap="round" opacity="0.4" />
-            </svg>
-          </div>
-        </div>
+    <section class="lp-hero">
+      <h1>
+        <span data-fr="Vos bulletins en 5 minutes." data-en="Your report cards in 5 minutes."></span><br>
+        <span data-fr="Vos parents inform├®s en 1 minute." data-en="Your parents informed in 1 minute."></span>
+      </h1>
+      <p class="lead" data-fr="Un portail scolaire pour votre ├®tablissement : notes, moyennes, absences, bulletins PDF et actualit├®s. La direction, les professeurs, les ├®l├¿ves et les parents s'y retrouvent, chacun dans son espace, en fran├ºais et en anglais." data-en="A school portal for your institution: grades, averages, attendance, PDF report cards and news. Administration, teachers, students and parents each get their own space, in French and English."></p>
+      <div class="lp-cta-row">
+        <a class="btn btn-primary" id="wa-hero" href="#" target="_blank" rel="noopener" data-fr="Demander une d├®mo (WhatsApp)" data-en="Request a demo (WhatsApp)"></a>
+        <a class="btn" href="#acceder" data-fr="Voir comment ├ºa marche" data-en="See how it works"></a>
       </div>
-    </section>
-    <!-- ================= ACCÈS EXISTANT (discret) ================= -->
-    <section class="lp-section" id="acceder" style="padding-top:1rem;">
-      <details class="card" style="max-width:34rem;margin:0 auto;">
-        <summary style="cursor:pointer;font-weight:800;color:var(--color-text);padding:1.25rem 1.75rem;list-style:none;">
-          <span data-fr="Votre établissement utilise déjà le portail ? Accédez à votre espace" data-en="Already using the portal? Access your school space"></span>
-          <span style="float:right;font-size:1.2rem;">▸</span>
-        </summary>
-        <div style="padding:0 1.75rem 1.75rem;">
-          <form id="code-form" class="code-form" autocomplete="off" style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
-            <input id="code" name="code" required maxlength="30" style="flex:1 1 220px;padding:0.8rem 1rem;border-radius:var(--radius);border:1px solid var(--color-line);background:var(--color-bg-soft);color:var(--color-text);font:inherit;font-size:0.95rem;" data-fr-ph="Code de votre établissement (ex : jean-piaget-1)" data-en-ph="Your school code (e.g. jean-piaget-1)" aria-label="Code établissement">
-            <button class="btn btn-primary" type="submit" data-fr="Accéder" data-en="Continue">Accéder</button>
-          </form>
-          <div id="msg" class="error-msg" style="margin-top:0.75rem;"></div>
-          <div id="continue" class="hidden mt-2">
-            <a class="btn btn-primary" id="continue-link" href="#" data-fr="Reprendre ma session" data-en="Resume my session">Reprendre ma session</a>
-          </div>
-        </div>
+      <div class="lp-trust">
+        <span class="badge blue" data-fr="Notes & moyennes" data-en="Grades & averages"></span>
+        <span class="badge green" data-fr="Bulletins PDF" data-en="PDF report cards"></span>
+        <span class="badge gold" data-fr="Suivi des absences" data-en="Attendance tracking"></span>
+        <span class="badge gray" data-fr="Fran├ºais / English" data-en="Fran├ºais / English"></span>
+      </div>
+
+      <!-- Acc├¿s existant : discret, pour ne pas noyer le message destin├® aux directeurs -->
+      <details class="lp-access card" id="acceder">
+        <summary data-fr="Votre ├®tablissement utilise d├®j├á le portail ? Acc├®dez ├á votre espace" data-en="Already using the portal? Access your school space"></summary>
+        <form id="code-form" class="code-form" autocomplete="off">
+          <input id="code" name="code" required maxlength="30" data-fr-ph="Code de votre ├®tablissement (ex : jean-piaget-1)" data-en-ph="Your school code (e.g. jean-piaget-1)" aria-label="Code ├®tablissement">
+          <button class="btn btn-primary" type="submit" data-fr="Acc├®der" data-en="Continue"></button>
+        </form>
+        <div id="msg" class="error-msg"></div>
+        <div id="continue" class="hidden mt"><a class="btn btn-gold" id="continue-link" href="/app.html" data-fr="Reprendre ma session" data-en="Resume my session"></a></div>
       </details>
     </section>
 
-    <!-- ================= FONCTIONNALITÉS ================= -->
-    <section class="section bg-soft" id="fonctionnalites">
-      <div class="section-head">
-        <span class="section-eyebrow" data-fr="La solution" data-en="The solution"></span>
-        <h2 class="section-title" data-fr="Un espace pour chacun, sur son téléphone" data-en="A space for everyone, on their phone"></h2>
-        <p class="section-desc" data-fr="De vraies captures du portail — pas des maquettes." data-en="Real screenshots of the portal — not mockups."></p>
+    <!-- ================= LE PROBL├êME ================= -->
+    <section class="lp-section">
+      <div class="lp-head">
+        <div class="lp-eyebrow" data-fr="Le constat" data-en="The problem"></div>
+        <h2 data-fr="Le papier et Excel ont leurs limites" data-en="Paper and Excel have their limits"></h2>
       </div>
-      <div class="grid-4">
-        <div class="feature-card">
-          <div class="feature-icon">📊</div>
-          <h3 data-fr="Notes &amp; moyennes" data-en="Grades &amp; averages"></h3>
-          <p data-fr="Saisie simplifiée, moyennes et rangs calculés en direct, bulletins PDF générés en un clic." data-en="Simplified entry, live averages and ranks, PDF report cards in one click."></p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">📅</div>
-          <h3 data-fr="Cahier de texte &amp; absences" data-en="Class log &amp; attendance"></h3>
-          <p data-fr="Planifiez les séances, suivez les présences et les absences en temps réel." data-en="Plan sessions, track attendance and absences in real time."></p>
-          <p data-en="Plan sessions, track attendance and absences in real time."></p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">👨‍👩‍👧‍👦</div>
-          <h3 data-fr="Portail parents" data-en="Parents portal"></h3>
-          <p data=fr>Les parents suivent leurs enfants : moyennes, rangs, absences et bulletins.</p>
-          <p data-en="Parents follow their children: averages, ranks, absences and report cards."></p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">📢</div>
-          <h3 data-fr="Actualités &amp; événements" data-en="News &amp; events"></h3>
-          <p data=fr>Publiez des actualités et événements avec galerie photo, visibles sur la page publique ou réservées aux membres.</p>
-          <p data-en="Publish news and events with photo gallery, public or members-only."></p>
-        </div>
-      </div>
-    <!-- ================= COMMENT ÇA MARCHE ================= -->
-    <section class="section" id="comment-marche">
-      <div class="section-head">
-        <span class="section-eyebrow" data-fr="Mise en place" data-en="Getting started"></span>
-        <h2 class="section-title" data-fr="Votre établissement en trois étapes" data-en="Your school in three steps"></h2>
-        <p class="section-desc" data-fr="Nous créons votre établissement, nous importons vos listes et vous êtes opérationnel en moins d'une journée." data-en="We create your school, import your lists and you are operational in less than a day."></p>
-      </div>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <h3 data-fr="Création de votre établissement" data-en="Create your school"></h3>
-          <p data-fr="Nous ouvrons votre espace avec votre propre code d'accès (ex. jean-piaget-1)." data-en="We open your space with your own access code (e.g. jean-piaget-1)."></p>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <h3 data-fr="Import de vos données" data-en="Import your data"></h3>
-          <p data=fr>Niveaux, classes, matières, élèves, professeurs et parents sont importés ou créés en quelques clics.</p>
-          <p data-en="Levels, classes, subjects, students, teachers and parents are imported or created in a few clicks."></p>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <h3 data-fr="Vous êtes opérationnel" data-en="You are operational"></h3>
-          <p data-fr="Chaque rôle accède à son tableau de bord. Les bulletins se génèrent en un clic." data-en="Each role accesses its own dashboard. Report cards generate in one click."></p>
-        </div>
+      <div class="lp-problems">
+        <div class="lp-problem card"><div class="ico">­ƒôÜ</div>
+          <h3 data-fr="Bulletins qui prennent des jours" data-en="Report cards that take days"></h3>
+          <p data-fr="Calculs de moyennes ├á la main, mise en page recommenc├®e chaque trimestre, risques d'erreur." data-en="Averages computed by hand, layout redone every term, room for error."></p></div>
+        <div class="lp-problem card"><div class="ico">­ƒôÁ</div>
+          <h3 data-fr="Parents inform├®s trop tard" data-en="Parents informed too late"></h3>
+          <p data-fr="Une absence ou une moyenne en baisse se d├®couvre parfois... ├á la fin du trimestre." data-en="An absence or a falling average is sometimes discovered... at the end of the term."></p></div>
+        <div class="lp-problem card"><div class="ico">­ƒùé´©Å</div>
+          <h3 data-fr="Informations ├®parpill├®es" data-en="Scattered information"></h3>
+          <p data-fr="Cahiers, tableurs, messages WhatsApp : personne n'a la m├¬me version des donn├®es." data-en="Notebooks, spreadsheets, WhatsApp messages: nobody has the same version of the data."></p></div>
       </div>
     </section>
-    <!-- ================= GALERIE / CAPTURES ================= -->
-    <section class="section bg-soft">
-      <div class="section-head text-center">
-        <span class="section-eyebrow" data-fr="Découvrez le portail" data-en="Discover the portal"></span>
-        <h2 class="section-title" data-fr="Des captures réelles, sur téléphone" data-en="Real screenshots, on mobile"></h2>
+
+    <!-- ================= FONCTIONNALIT├ëS / CAPTURES ================= -->
+    <section class="lp-section alt" id="fonctionnalites">
+      <div class="lp-head">
+        <div class="lp-eyebrow" data-fr="La solution" data-en="The solution"></div>
+        <h2 data-fr="Un espace pour chacun, sur son t├®l├®phone" data-en="A space for everyone, on their phone"></h2>
+        <p data-fr="De vraies captures du portail ÔÇö pas des maquettes." data-en="Real screenshots of the portal ÔÇö not mockups."></p>
       </div>
-      <div class="gallery-grid">
-        <figure class="gallery-figure">
-          <img src="/img/apercu-parent.webp" alt="Tableau de bord parent" loading="lazy">
-          <div class="gallery-caption">
-            <b data-fr="Suivi parental" data-en="Parent follow-up"></b>
-            <span data-fr="Moyenne, rang, évolution et bulletin, sur téléphone." data-en="Average, rank, trend and report card, on mobile."></span>
-          </div>
+      <div class="lp-shots">
+        <figure class="lp-shot card">
+          <img src="/img/apercu-parent.webp" alt="Tableau de bord parent sur t├®l├®phone" loading="lazy">
+          <figcaption><b data-fr="Suivi parental en temps r├®el" data-en="Real-time parent follow-up"></b>
+            <span data-fr="Moyenne, rang, ├®volution et bulletin, sur t├®l├®phone." data-en="Average, rank, trend and report card, on mobile."></span></figcaption>
         </figure>
-        <figure class="gallery-figure">
-          <img src="/img/apercu-professeur.webp" alt="Saisie des notes" loading="lazy">
-          <div class="gallery-caption">
-            <b data-fr="Saisie des notes" data-en="Grade entry"></b>
-            <span data-fr="Moyenne calculée en direct, sauvegarde sécurisée." data-en="Live average calculation, secure saving."></span>
-          </div>
+        <figure class="lp-shot card">
+          <img src="/img/apercu-professeur.webp" alt="Saisie des notes par un professeur" loading="lazy">
+          <figcaption><b data-fr="Saisie des notes simplifi├®e" data-en="Simplified grade entry"></b>
+            <span data-fr="Moyenne calcul├®e en direct, sauvegarde s├®curis├®e." data-en="Live average calculation, secure saving."></span></figcaption>
         </figure>
-        <figure class="gallery-figure">
-          <img src="/img/apercu-vitrine.webp" alt="Page publique d'établissement" loading="lazy">
-          <div class="gallery-caption">
-            <b data-fr="Votre page publique" data-en="Your public page"></b>
-            <span data-fr="Actualités, événements et contacts, visibles sans connexion." data-en="News, events and contacts, visible without signing in."></span>
-          </div>
+        <figure class="lp-shot card">
+          <img src="/img/apercu-vitrine.webp" alt="Page publique d'un ├®tablissement" loading="lazy">
+          <figcaption><b data-fr="Une page pour votre ├®tablissement" data-en="A page for your school"></b>
+            <span data-fr="Actualit├®s, ├®v├®nements et contacts, visibles sans connexion." data-en="News, events and contacts, visible without signing in."></span></figcaption>
         </figure>
-        <figure class="gallery-figure">
-          <img src="/img/apercu-bulletin.webp" alt="Bulletin PDF" loading="lazy">
-          <div class="gallery-caption">
-            <b data-fr="Bulletin PDF automatique" data-en="Automatic PDF report card"></b>
-            <span data-fr="Moyennes, rang et appréciation, générés en un clic." data-en="Averages, rank and remarks, generated in one click."></span>
-          </div>
+        <figure class="lp-shot card">
+          <img src="/img/apercu-bulletin.webp" alt="Bulletin PDF g├®n├®r├® automatiquement" loading="lazy">
+          <figcaption><b data-fr="Bulletin PDF automatique" data-en="Automatic PDF report card"></b>
+            <span data-fr="Moyennes, rang et appr├®ciation, g├®n├®r├®s en un clic." data-en="Averages, rank and remarks, generated in one click."></span></figcaption>
         </figure>
       </div>
     </section>
-    <!-- ================= TÉMOINAGES ================= -->
-    <section class="section">
-      <div class="section-head">
-        <span class="section-eyebrow" data-fr="Ils nous font confiance" data-en="They trust us"></span>
-        <h2 class="section-title" data-fr="Témoignages" data-en="Testimonials"></h2>
+
+    <!-- ================= CALCULATEUR ================= -->
+    <section class="lp-section">
+      <div class="lp-head">
+        <div class="lp-eyebrow" data-fr="├Ç quoi bon ?" data-en="Why bother?"></div>
+        <h2 data-fr="Le temps que vous pourriez gagner" data-en="The time you could save"></h2>
       </div>
-      <div class="testimonials">
-        <div class="testimonial">
-          <div class="stars">★★★★★</div>
-          <p data-fr="Enfin un outil simple pour gérer les notes et les absences. Les parents sont ravis de pouvoir suivre leurs enfants en temps réel." data-en="Finally a simple tool to manage grades and attendance. Parents are happy to follow their children in real time."></p>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">AM</div>
-            <div class="testimonial-author-info">
-              <span class="name" data-fr="Awa M., Directrice" data-en="Awa M., Headteacher"></span>
-              <span class="role" data-fr="Collège Jean Piaget — Cotonou" data-en="Jean Piaget College — Cotonou"></span>
-            </div>
+      <div class="lp-calc card">
+        <div>
+          <div class="field">
+            <label for="calc-students" data-fr="Nombre d'├®l├¿ves" data-en="Number of students"></label>
+            <input type="range" id="calc-students" min="50" max="1200" step="10" value="300">
+            <div class="muted small"><span id="calc-students-val">300</span> <span data-fr="├®l├¿ves" data-en="students"></span></div>
           </div>
+          <p class="lp-calc-note" data-fr="Estimation bas├®e sur environ 4 minutes gagn├®es par ├®l├¿ve et par trimestre sur la pr├®paration des bulletins et le suivi des absences. ├Ç ajuster selon votre ├®tablissement." data-en="Estimate based on about 4 minutes saved per student per term on report cards and attendance follow-up. Adjust to your own school."></p>
         </div>
-        <div class="testimonial">
-          <div class="stars">★★★★★</div>
-          <p data-fr="La saisie des notes est rapide et les bulletins se génèrent automatiquement. Un gain de temps énorme chaque trimestre." data-en="Grade entry is fast and report cards generate automatically. Huge time savings every term."></p>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">KB</div>
-            <div class="testimonial-author-info">
-              <span class="name" data-fr="Kévin B., Professeur" data-en="Kévin B., Teacher"></span>
-              <span class="role" data-fr="Lycée Démo — Parakou" data-en="Demo High School — Parakou"></span>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial">
-          <div class="stars">★★★★★</div>
-          <p data-fr="Je consulte les moyennes et le bulletin de mon fils depuis mon téléphone. C'est rassurant et transparent." data-en="I check my son's averages and report card from my phone. Reassuring and transparent."></p>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">ST</div>
-            <div class="testimonial-author-info">
-              <span class="name" data-fr="Sarah T., Parent" data-en="Sarah T., Parent"></span>
-              <span class="role" data-fr="École privée — Porto-Novo" data-en="Private school — Porto-Novo"></span>
-            </div>
-          </div>
+        <div class="lp-calc-result">
+          <div class="num" id="calc-hours">ÔÇö</div>
+          <div class="lbl" data-fr="heures gagn├®es par trimestre pour le secr├®tariat" data-en="hours saved per term for the office"></div>
         </div>
       </div>
     </section>
+
     <!-- ================= TARIFS ================= -->
-    <section class="section bg-soft" id="tarifs">
-      <div class="section-head">
-        <span class="section-eyebrow" data-fr="Tarifs de lancement" data-en="Launch pricing"></span>
-        <h2 class="section-title" data-fr="Un prix simple, sans commission" data-en="Simple pricing, no commission"></h2>
-        <p class="section-desc" data-fr="0 % prélevé sur la scolarité. Frais d'installation et de formation offerts en paiement annuel." data-en="0% taken from tuition fees. Setup and training fees waived on annual billing."></p>
+    <section class="lp-section alt" id="tarifs">
+      <div class="lp-head">
+        <div class="lp-eyebrow" data-fr="Tarifs de lancement" data-en="Launch pricing"></div>
+        <h2 data-fr="Un prix simple, sans commission" data-en="Simple pricing, no commission"></h2>
+        <p data-fr="0 % pr├®lev├® sur la scolarit├®. Frais d'installation et de formation offerts en paiement annuel." data-en="0% taken from tuition fees. Setup and training fees waived on annual billing."></p>
       </div>
-      <div class="pricing" id="lp-plans">
-        <!-- Rempli par landing.js -->
+      <div class="lp-billing-toggle">
+        <button type="button" id="bill-monthly" class="on" data-fr="Mensuel" data-en="Monthly"></button>
+        <button type="button" id="bill-annual" data-fr="Annuel" data-en="Annual"></button>
+        <span class="save" data-fr="(2 mois offerts)" data-en="(2 months free)"></span>
       </div>
-      <p class="muted small text-center mt-2" data-fr="Tarifs indicatifs pour le lancement, ajustables établissement par établissement." data-en="Indicative launch pricing, adjustable school by school."></p>
+      <div class="lp-plans" id="lp-plans">
+        <!-- Rempli par landing.js ├á partir d'une seule liste de prix (facile ├á modifier) -->
+      </div>
+      <p class="lp-pricing-note" data-fr="Tarifs indicatifs pour le lancement, pouvant ├¬tre ajust├®s ├®tablissement par ├®tablissement." data-en="Indicative launch pricing, may be adjusted school by school."></p>
     </section>
+
+    <!-- ================= S├ëCURIT├ë ================= -->
+    <section class="lp-section" id="securite">
+      <div class="lp-head">
+        <div class="lp-eyebrow" data-fr="Confiance" data-en="Trust"></div>
+        <h2 data-fr="Vos donn├®es, bien gard├®es" data-en="Your data, well kept"></h2>
+      </div>
+      <div class="lp-security">
+        <div class="item card"><div class="ico">­ƒöÆ</div><div><h3 data-fr="├ëtablissements isol├®s" data-en="Isolated schools"></h3><p data-fr="Chaque ├®tablissement a ses propres donn├®es, jamais visibles par un autre." data-en="Each school has its own data, never visible to another."></p></div></div>
+        <div class="item card"><div class="ico">­ƒöæ</div><div><h3 data-fr="Mots de passe prot├®g├®s" data-en="Protected passwords"></h3><p data-fr="Jamais stock├®s en clair ; sessions s├®curis├®es." data-en="Never stored in plain text; secure sessions."></p></div></div>
+        <div class="item card"><div class="ico">­ƒÆ¥</div><div><h3 data-fr="Sauvegardes r├®guli├¿res" data-en="Regular backups"></h3><p data-fr="Vos notes et bulletins sont sauvegard├®s automatiquement." data-en="Your grades and report cards are backed up automatically."></p></div></div>
+        <div class="item card"><div class="ico">­ƒîì</div><div><h3 data-fr="Accessible partout" data-en="Accessible everywhere"></h3><p data-fr="Sur t├®l├®phone, tablette ou ordinateur, en fran├ºais ou en anglais." data-en="On phone, tablet or computer, in French or English."></p></div></div>
+      </div>
+    </section>
+
     <!-- ================= FAQ ================= -->
-    <section class="section" id="faq">
-      <div class="section-head">
-        <span class="section-eyebrow" data-fr="Questions fréquentes" data-en="Frequently asked questions"></span>
-        <h2 class="section-title" data-fr="Tout ce que vous vous demandez" data-en="Everything you're wondering"></h2>
+    <section class="lp-section alt" id="faq">
+      <div class="lp-head">
+        <div class="lp-eyebrow" data-fr="Questions fr├®quentes" data-en="Frequently asked questions"></div>
+        <h2 data-fr="Tout ce que vous vous demandez" data-en="Everything you're wondering"></h2>
       </div>
-      <div class="faq">
-        <div class="faq-item">
-          <button class="faq-q" data-fr="Puis-je essayer avant de payer ?" data-en="Can I try before paying?">
-            <span>Puis-je essayer avant de payer ?</span>
-            <span class="icon">+</span>
-          </button>
-          <div class="faq-a" data-fr="Oui : 60 jours d'essai gratuit, sans carte bancaire, jusqu'à 100 élèves." data-en="Yes: a 60-day free trial, no credit card, up to 100 students."></div>
+      <div class="lp-faq" id="lp-faq">
+        <div class="lp-faq-item">
+          <button class="lp-faq-q" data-fr="Puis-je essayer avant de payer ?" data-en="Can I try before paying?"></button>
+          <div class="lp-faq-a" data-fr="Oui : 60 jours d'essai gratuit, sans carte bancaire, jusqu'├á 100 ├®l├¿ves." data-en="Yes: a 60-day free trial, no credit card, up to 100 students."></div>
         </div>
-        <div class="faq-item">
-          <button class="faq-q" data-fr="Mes données sont-elles séparées des autres écoles ?" data-en="Is my data separated from other schools?">
-            <span>Mes données sont-elles séparées des autres écoles ?</span>
-            <span class="icon">+</span>
-          </button>
-          <div class="faq-a" data-fr="Oui, complètement. Chaque établissement a son propre espace et son propre code de connexion." data-en="Yes, completely. Each school has its own space and its own login code."></div>
+        <div class="lp-faq-item">
+          <button class="lp-faq-q" data-fr="Mes donn├®es sont-elles s├®par├®es des autres ├®coles ?" data-en="Is my data separated from other schools?"></button>
+          <div class="lp-faq-a" data-fr="Oui, compl├¿tement. Chaque ├®tablissement a son propre espace et son propre code de connexion." data-en="Yes, completely. Each school has its own space and its own login code."></div>
         </div>
-        <div class="faq-item">
-          <button class="faq-q" data-fr="Que se passe-t-il si je ne renouvelle pas ?" data-en="What happens if I don't renew?">
-            <span>Que se passe-t-il si je ne renouvelle pas ?</span>
-            <span class="icon">+</span>
-          </button>
-          <div class="faq-a" data-fr="Le site passe en lecture seule : vos notes restent consultables, mais plus aucune modification n'est possible tant que l'abonnement n'est pas renouvelé." data-en="The site switches to read-only: your grades stay viewable, but no changes are possible until the subscription is renewed."></div>
+        <div class="lp-faq-item">
+          <button class="lp-faq-q" data-fr="Que se passe-t-il si je ne renouvelle pas ?" data-en="What happens if I don't renew?"></button>
+          <div class="lp-faq-a" data-fr="Le site passe en lecture seule : vos notes restent consultables, mais plus aucune modification n'est possible tant que l'abonnement n'est pas renouvel├®." data-en="The site switches to read-only: your grades stay viewable, but no changes are possible until the subscription is renewed."></div>
         </div>
-        <div class="faq-item">
-          <button class="faq-q" data-fr="Peut-on changer de formule plus tard ?" data-en="Can we change plans later?">
-            <span>Peut-on changer de formule plus tard ?</span>
-            <span class="icon">+</span>
-          </button>
-          <div class="faq-a" data-fr="Oui, à tout moment, en fonction du nombre d'élèves de votre établissement." data-en="Yes, at any time, based on your school's number of students."></div>
+        <div class="lp-faq-item">
+          <button class="lp-faq-q" data-fr="Peut-on changer de formule plus tard ?" data-en="Can we change plans later?"></button>
+          <div class="lp-faq-a" data-fr="Oui, ├á tout moment, en fonction du nombre d'├®l├¿ves de votre ├®tablissement." data-en="Yes, at any time, based on your school's number of students."></div>
         </div>
-        <div class="faq-item">
-          <button class="faq-q" data-fr="Comment démarre-t-on ?" data-en="How do we get started?">
-            <span>Comment démarre-t-on ?</span>
-            <span class="icon">+</span>
-          </button>
-          <div class="faq-a" data-fr="Vous nous contactez sur WhatsApp, nous créons votre établissement et importons vos listes : comptez environ une journée." data-en="You contact us on WhatsApp, we create your school and import your lists: about one day."></div>
+        <div class="lp-faq-item">
+          <button class="lp-faq-q" data-fr="Comment d├®marre-t-on ?" data-en="How do we get started?"></button>
+          <div class="lp-faq-a" data-fr="Vous nous contactez sur WhatsApp, nous cr├®ons votre ├®tablissement et importons vos listes : comptez environ une journ├®e." data-en="You contact us on WhatsApp, we create your school and import your lists: about one day."></div>
         </div>
       </div>
     </section>
+
     <!-- ================= CTA FINAL ================= -->
-    <section class="cta-band">
-      <div class="container">
-        <h2 data-fr="Prêt à essayer avec votre établissement ?" data-en="Ready to try it with your school?"></h2>
-        <p data-fr="Une démonstration de 10 minutes suffit pour voir si ça vous convient." data-en="A 10-minute demo is enough to see if it fits."></p>
-        <div class="btn-group">
-          <a class="btn" id="wa-final" href="#" target="_blank" rel="noopener" data-fr="Discuter sur WhatsApp" data-en="Chat on WhatsApp">Discuter sur WhatsApp</a>
-          <a class="btn btn-outline" href="#acceder" data-fr="Accéder à mon établissement" data-en="Access my school">Accéder à mon établissement</a>
-        </div>
+    <section class="lp-section">
+      <div class="lp-final">
+        <h2 data-fr="Pr├¬t ├á essayer avec votre ├®tablissement ?" data-en="Ready to try it with your school?"></h2>
+        <p data-fr="Une d├®monstration de 10 minutes suffit pour voir si ├ºa vous convient." data-en="A 10-minute demo is enough to see if it fits."></p>
+        <a class="btn btn-primary" id="wa-final" href="#" target="_blank" rel="noopener" data-fr="Discuter sur WhatsApp" data-en="Chat on WhatsApp"></a>
       </div>
     </section>
+  </main>
 
-    <!-- ================= PIED DE PAGE ================= -->
-    <footer>
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="navbar-brand" style="text-decoration:none;">
-            <div class="logo-box">PS</div>
-            <div class="name">Portail <span>Scolaire</span></div>
-          </div>
-          <p data-fr="Le suivi scolaire que vos parents utilisent vraiment." data-en="The school follow-up your parents actually use."></p>
-        </div>
-        <div class="footer-col">
-          <h4 data-fr="Produit" data-en="Product"></h4>
-          <a href="#fonctionnalites" data-fr="Fonctionnalités" data-en="Features"></a>
-          <a href="#tarifs" data-fr="Tarifs" data-en="Pricing"></a>
-          <a href="#securite" data-fr="Sécurité" data-en="Security"></a>
-        </div>
-        <div class="footer-col">
-          <h4 data-fr="Établissements" data-en="Schools"></h4>
-          <a href="#acceder" data-fr="Se connecter" data-en="Sign in"></a>
-          <a href="/platform.html" data-fr="Espace plateforme" data-en="Platform area"></a>
-        </div>
-        <div class="footer-col">
-          <h4 data-fr="Légal" data-en="Legal"></h4>
-          <a href="/legal/mentions-legales.html" data-fr="Mentions légales" data-en="Legal notice"></a>
-          <a href="/legal/confidentialite.html" data-fr="Confidentialité" data-en="Privacy"></a>
-          <a href="/legal/cgu.html" data-fr="CGU" data-en="Terms of use"></a>
-        </div>
+  <!-- ================= PIED DE PAGE ================= -->
+  <footer class="lp-footer">
+    <div class="lp-footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:.6rem"><div class="logo">PS</div><div class="name" style="font-weight:800">Portail Scolaire</div></div>
+        <p class="muted small" data-fr="Le suivi scolaire que vos parents utilisent vraiment." data-en="The school follow-up your parents actually use."></p>
       </div>
-      <div class="footer-bottom">
-        <span>© <span id="year"></span> Portail Scolaire</span>
-        <span data-fr="Fait avec ❤ pour les écoles du Bénin" data-en="Made with ❤ for schools in Benin"></span>
+      <div>
+        <h4 data-fr="Produit" data-en="Product"></h4>
+        <a href="#fonctionnalites" data-fr="Fonctionnalit├®s" data-en="Features"></a>
+        <a href="#tarifs" data-fr="Tarifs" data-en="Pricing"></a>
+        <a href="#securite" data-fr="S├®curit├®" data-en="Security"></a>
       </div>
-    </footer>
+      <div>
+        <h4 data-fr="├ëtablissements" data-en="Schools"></h4>
+        <a href="#acceder" data-fr="Se connecter" data-en="Sign in"></a>
+        <a href="/platform.html" data-fr="Espace plateforme" data-en="Platform area"></a>
+      </div>
+      <div>
+        <h4 data-fr="L├®gal" data-en="Legal"></h4>
+        <a href="/legal/mentions-legales.html" data-fr="Mentions l├®gales" data-en="Legal notice"></a>
+        <a href="/legal/confidentialite.html" data-fr="Confidentialit├®" data-en="Privacy"></a>
+        <a href="/legal/cgu.html" data-fr="CGU" data-en="Terms of use"></a>
+      </div>
+    </div>
+    <div class="lp-footer-bottom">
+      <span>┬® <span id="year"></span> Portail Scolaire</span>
+      <span data-fr="Fait avec ÔØñ pour les ├®coles du B├®nin" data-en="Made with ÔØñ for schools in Benin"></span>
+    </div>
+  </footer>
+</div>
 
-    <!-- Bouton WhatsApp flottant -->
-    <a class="btn btn-primary" id="wa-float" href="#" target="_blank" rel="noopener" style="position:fixed;right:1.2rem;bottom:1.2rem;z-index:500;height:auto;padding:0.9rem 1.2rem;border-radius:999px;box-shadow:0 10px 30px rgba(14,165,230,0.35);">
-      <span data-fr="WhatsApp" data-en="WhatsApp"></span>
-    </a>
+<a class="wa-float" id="wa-float" href="#" target="_blank" rel="noopener">
+  <span class="txt" data-fr="Discuter sur WhatsApp" data-en="Chat on WhatsApp"></span>
+</a>
 
-    <script type="module" src="/js/common.js"></script>
-    <script type="module" src="/js/landing.js"></script>
-  </div>
+<script type="module" src="/js/landing.js"></script>
 </body>
 </html>
-
-
-
-
-
-
-    </section>
-
-
-

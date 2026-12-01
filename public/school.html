@@ -1,46 +1,31 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#0ea5e9">
+  <meta name="theme-color" content="#0f2e22">
   <title>Portail Scolaire</title>
-  <link rel="stylesheet" href="/css/modern.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/theme.css">
 </head>
 <body>
-  <div class="public">
-    <header class="site-navbar">
-      <div class="container">
-        <div class="brand" style="display:flex;align-items:center;gap:0.75rem;text-decoration:none;">
-          <div class="logo" id="logo">PS</div>
-          <div>
-            <div class="name" id="hname">…</div>
-            <div class="sub" id="hcity"></div>
-          </div>
-        </div>
-        <div class="nav-actions" style="margin-left:auto;display:flex;align-items:center;gap:0.75rem;">
-          <div data-lang-switch></div>
-          <a class="btn btn-primary" id="login-btn" href="/" data-fr="🔐 Espace connecté" data-en="🔐 Sign in"></a>
-        </div>
+<div class="public">
+  <header>
+    <div class="brand"><div class="logo" id="logo">PS</div><div><div class="name" id="hname">ÔÇª</div><div class="sub" id="hcity"></div></div></div>
+    <div class="actions"><div data-lang-switch></div><a class="btn btn-primary" id="login-btn" href="/" data-fr="­ƒöÉ Espace connect├®" data-en="­ƒöÉ Sign in"></a></div>
+  </header>
+  <main style="place-items:start center">
+    <div style="width:100%">
+      <section class="site-hero" id="hero"></section>
+      <div class="site-layout">
+        <section id="news"></section>
+        <aside id="side"></aside>
       </div>
-    </header>
-    <main style="place-items:start center">
-      <div style="width:100%">
-        <section class="site-hero" id="hero"></section>
-        <div class="school-grid">
-          <section id="news"></section>
-          <aside id="side"></aside>
-        </div>
-      </div>
-    </main>
-    <footer>
-      <div class="container" style="padding:2rem 1.5rem;text-align:center;border-top:1px solid var(--color-line);color:var(--color-muted);font-size:0.85rem;">
-        <a href="/" data-fr="Portail Scolaire — changer d'établissement" data-en="School Portal — change school"></a>
-      </div>
-    </footer>
-  </div>
-<script type="module" src="/js/common.js"></script>
+    </div>
+  </main>
+  <footer><a href="/" data-fr="Portail Scolaire ÔÇö changer d'├®tablissement" data-en="School Portal ÔÇö change school"></a></footer>
+</div>
 <script type="module" src="/js/school.js"></script>
 </body>
 </html>
