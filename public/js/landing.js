@@ -1,35 +1,35 @@
-﻿import { api, T, h, setHtml, applyI18n, $, $$ } from './common.js';
+import { api, T, h, setHtml, applyI18n, $, $$ } from './common.js';
 
 /* ==========================================================================
-   RéGLAGES ├Ç PERSONNALISER ÔÇö tout est ici, en un seul endroit.
+   RÉGLAGES À PERSONNALISER — tout est ici, en un seul endroit.
    ========================================================================== */
 // Ton numéro WhatsApp professionnel, SANS le +, ni espaces (indicatif Bénin = 229).
-const WHATSAPP_NUMBER = '2290151793875'; // ÔÜá´©Å ├á remplacer par ton vrai numéro avant publication
+const WHATSAPP_NUMBER = '2290151793875'; // ⚠️ à remplacer par ton vrai numéro avant publication
 const WHATSAPP_MESSAGE = T(
   "Bonjour, je m'intéresse au Portail Scolaire pour mon établissement. Pouvez-vous m'en dire plus ?",
   "Hello, I'm interested in the School Portal for my school. Could you tell me more?"
 );
 
-// Les tarifs affichés sur la page. Ce sont EXACTEMENT ceux codés c├┤té serveur
-// dans src/routes/platform.js (const PLANS). Si tu changes un prix l├á-bas,
+// Les tarifs affichés sur la page. Ce sont EXACTEMENT ceux codés côté serveur
+// dans src/routes/platform.js (const PLANS). Si tu changes un prix là-bas,
 // change-le ICI aussi pour que la page publique reste cohérente.
 const PLANS = [
   { key: 'starter', name: 'Starter', limit: 150, monthly: 12900,
-    features: [T("Jusqu'à 150 élèves", 'Up to 150 students'), T('Notes, bulletins PDF, absences', 'Grades, PDF report cards, attendance'),
+    features: [T('Jusqu\u2019à 150 élèves', 'Up to 150 students'), T('Notes, bulletins PDF, absences', 'Grades, PDF report cards, attendance'),
       T('Cahier de texte & portail parents', 'Class log & parents portal'), T('Page publique & actualités', 'Public page & news')] },
-  { key: 'school', name: T('école', 'School'), limit: 400, monthly: 29900, featured: true,
-    features: [T("Jusqu'à 400 élèves", 'Up to 400 students'), T('Tout Starter, plus :', 'Everything in Starter, plus:'),
+  { key: 'school', name: T('École', 'School'), limit: 400, monthly: 29900, featured: true,
+    features: [T('Jusqu\u2019à 400 élèves', 'Up to 400 students'), T('Tout Starter, plus :', 'Everything in Starter, plus:'),
       T('Alertes aux parents (WhatsApp prevu pas encore effectif)', 'Parent alerts (WhatsApp not done yet)'), T('Logo & bulletin personnalisés en developpement ', 'Custom logo & report card not done yet'),
       T('Plusieurs administrateurs', 'Multiple administrators')] },
-  { key: 'plus', name: T('établissement+', 'School+'), limit: 800, monthly: 54900,
-    features: [T("Jusqu'à 800 élèves", 'Up to 800 students'), T('Tout école, plus :', 'Everything in School, plus:'),
+  { key: 'plus', name: T('Établissement+', 'School+'), limit: 800, monthly: 54900,
+    features: [T('Jusqu\u2019à 800 élèves', 'Up to 800 students'), T('Tout École, plus :', 'Everything in School, plus:'),
       T('Suivi de la scolarité', 'Tuition tracking'), T('Support prioritaire', 'Priority support')] },
   { key: 'network', name: T('Réseau', 'Network'), limit: null, monthly: null,
     features: [T('Plusieurs sites / plus de 800 élèves', 'Multiple sites / 800+ students'), T('Accompagnement dédié', 'Dedicated onboarding'), T('Sur devis', 'Custom quote')] },
 ];
 
 /* ==========================================================================
-   Session existante (code établissement) ÔÇö logique inchangée depuis l'origine.
+   Session existante (code établissement) — logique inchangée depuis l'origine.
    ========================================================================== */
 applyI18n();
 document.addEventListener('langchange', () => { applyI18n(); renderPlans(); });
@@ -73,15 +73,15 @@ if (menuBtn && navMenu) {
 }
 
 /* ==========================================================================
-   Liens WhatsApp (nav, hero, CTA final, bouton flottant) ÔÇö un seul endroit ├á modifier.
+   Liens WhatsApp (nav, hero, CTA final, bouton flottant) — un seul endroit à modifier.
    ========================================================================== */
 const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 ['#wa-nav', '#wa-hero', '#wa-final', '#wa-float'].forEach((sel) => { const el = $(sel); if (el) el.href = waLink; });
 
 /* ==========================================================================
-   Calculateur : temps gagné estimé (indicatif, hypothèse affichée ├á l'écran)
+   Calculateur : temps gagné estimé (indicatif, hypothèse affichée à l'écran)
    ========================================================================== */
-const MIN_PER_STUDENT_PER_TERM = 4; // ÔÜá´©Å hypothèse ; voir la note affichée sous le curseur
+const MIN_PER_STUDENT_PER_TERM = 4; // ⚠️ hypothèse ; voir la note affichée sous le curseur
 const calcInput = $('#calc-students');
 if (calcInput) {
   const update = () => {
@@ -95,12 +95,12 @@ if (calcInput) {
 }
 
 /* ==========================================================================
-   Tarifs : rendu ├á partir de la liste PLANS, avec bascule mensuel / annuel.
+   Tarifs : rendu à partir de la liste PLANS, avec bascule mensuel / annuel.
    ========================================================================== */
 let annual = false;
 function priceLine(p) {
   if (p.monthly === null) return h`<div class="price">${T('Sur devis', 'Custom')}</div>`;
-  const amount = annual ? p.monthly * 10 : p.monthly; // 2 mois offerts ├á l'année
+  const amount = annual ? p.monthly * 10 : p.monthly; // 2 mois offerts à l'année
   const fcfa = new Intl.NumberFormat('fr-FR').format(amount);
   return h`<div class="price">${fcfa} F<small> / ${annual ? T('an', 'year') : T('mois', 'month')}</small></div>`;
 }
@@ -112,7 +112,7 @@ function renderPlans() {
       ${p.featured ? h`<span class="tag">${T('Populaire', 'Popular')}</span>` : ''}
       <h3>${p.name}</h3>
       ${priceLine(p)}
-      <div class="cap">${p.limit ? T(`Jusqu'├á ${p.limit} élèves`, `Up to ${p.limit} students`) : ''}</div>
+      <div class="cap">${p.limit ? T(`Jusqu'à ${p.limit} élèves`, `Up to ${p.limit} students`) : ''}</div>
       <ul>${p.features.map((f) => h`<li>${f}</li>`)}</ul>
       <a class="btn ${p.featured ? 'btn-primary' : ''}" href="${waLink}" target="_blank" rel="noopener">${T('Choisir', 'Choose')} ${p.name}</a>
     </div>`)}`);

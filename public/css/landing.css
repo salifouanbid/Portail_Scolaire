@@ -1,9 +1,9 @@
-﻿/* ==========================================================================
-   Feuille de style D├ëDI├ëE ├á la page marketing (public/index.html).
-   Elle ne touche ├á rien de /css/style.css : les tableaux de bord (app.html,
-   platform.html) continuent d'utiliser exactement le m├¬me style qu'avant.
-   Les couleurs (--navy, --cyan, --goldÔÇª) sont les M├èMES variables que le
-   reste du site : la page reste coh├®rente avec l'espace connect├®.
+/* ==========================================================================
+   Feuille de style DÉDIÉE à la page marketing (public/index.html).
+   Elle ne touche à rien de /css/style.css : les tableaux de bord (app.html,
+   platform.html) continuent d'utiliser exactement le même style qu'avant.
+   Les couleurs (--navy, --cyan, --gold…) sont les MÊMES variables que le
+   reste du site : la page reste cohérente avec l'espace connecté.
    ========================================================================== */
 
 
@@ -50,16 +50,16 @@
 .lp-cta-row .btn { font-size: 1rem; padding: .8rem 1.5rem; }
 .lp-trust { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-bottom: 2.2rem; }
 
-/* Formulaire "acc├®der ├á mon ├®tablissement" : pr├®sent mais volontairement discret (secondaire) */
+/* Formulaire "accéder à mon établissement" : présent mais volontairement discret (secondaire) */
 .lp-access { max-width: 30rem; margin: 0 auto; padding: 1rem 1.2rem; }
 .lp-access summary { cursor: pointer; color: var(--muted); font-size: .92rem; font-weight: 600; list-style: none; }
 .lp-access summary::-webkit-details-marker { display: none; }
-.lp-access summary::before { content: 'Ôû© '; }
-.lp-access[open] summary::before { content: 'Ôû¥ '; }
+.lp-access summary::before { content: '▸ '; }
+.lp-access[open] summary::before { content: '▾ '; }
 .lp-access .code-form { display: flex; gap: .5rem; margin-top: .8rem; flex-wrap: wrap; }
 .lp-access .code-form input { flex: 1 1 200px; }
 
-/* ---------- Sections g├®n├®riques ---------- */
+/* ---------- Sections génériques ---------- */
 .lp-section { max-width: 1100px; margin: 0 auto; padding: clamp(2.4rem,5vw,3.6rem) clamp(1rem,4vw,2rem); }
 .lp-section.alt { background: var(--glass); border-radius: 28px; }
 .lp-head { text-align: center; max-width: 40rem; margin: 0 auto 2.4rem; }
@@ -67,7 +67,7 @@
 .lp-head p { color: var(--muted); font-size: 1.02rem; }
 .lp-eyebrow { color: var(--cyan); font-weight: 700; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .5rem; }
 
-/* ---------- Le probl├¿me ---------- */
+/* ---------- Le problème ---------- */
 .lp-problems { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .lp-problem { padding: 1.4rem; }
 .lp-problem .ico { font-size: 1.8rem; margin-bottom: .6rem; }
@@ -109,10 +109,10 @@
 .lp-plan .cap { color: var(--muted); font-size: .85rem; margin-bottom: 1rem; }
 .lp-plan ul { list-style: none; flex: 1; margin-bottom: 1.2rem; }
 .lp-plan li { font-size: .9rem; padding: .35rem 0 .35rem 1.4rem; position: relative; color: var(--text); }
-.lp-plan li::before { content: 'Ô£ô'; position: absolute; left: 0; color: var(--green); font-weight: 800; }
+.lp-plan li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-weight: 800; }
 .lp-pricing-note { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 1.6rem; }
 
-/* ---------- S├®curit├® ---------- */
+/* ---------- Sécurité ---------- */
 .lp-security { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
 .lp-security .item { display: flex; gap: .8rem; padding: 1.1rem; align-items: flex-start; }
 .lp-security .item .ico { font-size: 1.4rem; }
