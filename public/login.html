@@ -4,33 +4,51 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#0f2e22">
+  <meta name="theme-color" content="#0ea5e9">
   <title>Connexion — Portail Scolaire</title>
-  <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/modern.css">
 </head>
 <body>
-<div class="public">
-  <header>
-    <a class="brand" href="/" style="text-decoration:none;color:inherit"><div class="logo">PS</div><div><div class="name">Portail Scolaire</div></div></a>
-    <div data-lang-switch></div>
-  </header>
-  <main>
-    <div class="card auth-card">
-      <div id="school-line" class="center mb hidden"><div class="muted small" data-fr="Établissement" data-en="School"></div><div class="school-name" id="school-name" style="font-size:1.3rem"></div></div>
-      <h1 class="center" data-fr="Connexion" data-en="Sign in"></h1>
+  <div class="auth-page">
+    <a href="/" class="navbar-brand" style="position:fixed;top:1.2rem;left:1.2rem;text-decoration:none;z-index:600;">
+      <div class="logo-box">PS</div>
+      <div class="name" style="font-size:1rem;">Portail <span>Scolaire</span></div>
+    </a>
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="logo-box">PS</div>
+        <h1 data-fr="Connexion" data-en="Sign in"></h1>
+        <p data-fr="Accédez à l'espace de votre établissement." data-en="Sign in to your school's space."></p>
+      </div>
+      <div id="school-line" class="center mb-2 hidden" style="padding:0.75rem 1rem;border-radius:var(--radius);background:var(--color-primary-soft);border:1px solid var(--color-primary);margin-bottom:1.25rem;">
+        <div class="muted small" style="font-size:0.8rem;" data-fr="Établissement" data-en="School"></div>
+        <div class="school-name" id="school-name" style="font-size:1.25rem;font-weight:800;color:var(--color-primary-dark);"></div>
+      </div>
       <form id="login-form" autocomplete="on">
-        <div class="field" id="code-field"><label for="code" data-fr="Code de l'établissement" data-en="School code"></label><input id="code" name="school_code" autocomplete="organization" maxlength="30"></div>
-        <div class="field"><label for="username" data-fr="Identifiant" data-en="Username"></label><input id="username" name="username" autocomplete="username" required autofocus></div>
-        <div class="field"><label for="password" data-fr="Mot de passe" data-en="Password"></label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+        <div class="field" id="code-field">
+          <label for="code" data-fr="Code de l'établissement" data-en="School code"></label>
+          <input id="code" name="school_code" autocomplete="organization" maxlength="30" placeholder="jean-piaget-1">
+        </div>
+        <div class="field">
+          <label for="username" data-fr="Identifiant" data-en="Username"></label>
+          <input id="username" name="username" autocomplete="username" required autofocus>
+        </div>
+        <div class="field">
+          <label for="password" data-fr="Mot de passe" data-en="Password"></label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
         <div id="err" class="error-msg" role="alert"></div>
-        <button class="btn btn-primary btn-block" type="submit" data-fr="Se connecter" data-en="Sign in"></button>
+        <button class="btn btn-primary btn-full" type="submit" data-fr="Se connecter" data-en="Sign in"></button>
       </form>
-      <div class="center mt small"><a id="forgot" href="/reset.html" data-fr="Mot de passe oublié ?" data-en="Forgot your password?"></a></div>
-      <div class="center mt small"><a id="back" href="/" data-fr="← Changer d'établissement" data-en="← Change school"></a></div>
+      <div class="auth-footer">
+        <a id="forgot" href="/reset.html" data-fr="Mot de passe oublié ?" data-en="Forgot your password?"></a>
+        <span style="margin:0 0.5rem;color:var(--color-muted);">·</span>
+        <a id="back" href="/" data-fr="← Changer d'établissement" data-en="← Change school"></a>
+      </div>
     </div>
-  </main>
-</div>
+    <div data-lang-switch style="position:fixed;right:1.2rem;bottom:1.2rem;z-index:600;background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius);padding:0.4rem;box-shadow:var(--shadow);"></div>
+  </div>
+<script type="module" src="/js/common.js"></script>
 <script type="module" src="/js/login.js"></script>
 </body>
 </html>
