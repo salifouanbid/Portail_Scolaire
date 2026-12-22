@@ -130,8 +130,8 @@ Puis `sudo ln -s /etc/nginx/sites-available/portail /etc/nginx/sites-enabled/ &&
 
 **Nom de domaine (.bj)** : chez le registraire, créez un enregistrement **A** `portail` → adresse IP du serveur.
 
-### ⚠️ Hébergeurs « cloud » gratuits
-Le logiciel stocke la base (`data/`) et les fichiers (`uploads/`) **sur le disque**. Sur un hébergeur dont le disque est temporaire (certains plans gratuits), tout serait perdu à chaque redémarrage : choisissez un **VPS** ou activez un **disque persistant** monté sur `data/` et `uploads/`.
+### ⚠️ Hébergeurs « cloud » et Vercel
+Le logiciel stocke la base (`data/`) et les fichiers (`uploads/`) **sur le disque** en mode local. Sur un hébergeur dont le disque est temporaire, ces données peuvent disparaître au redémarrage. Sur Vercel en production, `DATABASE_URL` vers PostgreSQL est obligatoire : le serveur refuse maintenant de démarrer plutôt que d'utiliser silencieusement SQLite dans `/tmp`. Les fichiers téléversés doivent également être envoyés vers un stockage objet persistant (par exemple Supabase Storage avec `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` et `SUPABASE_STORAGE_BUCKET`). Ne placez jamais la clé `service_role` dans le code frontend.
 
 ### Sauvegardes (indispensable : ce sont de vraies notes d'élèves)
 ```bash
@@ -201,3 +201,13 @@ Commandes : `npm start` · `npm run dev` (redémarrage auto) · `npm run seed` �
 ## Notifications parents (optionnelles)
 
 Les absences peuvent être placées dans une file de notifications pour les parents. L'e-mail est disponible via SMTP ; WhatsApp utilise l'API WhatsApp Cloud et reste désactivé tant que `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID` et `WHATSAPP_BUSINESS_NUMBER` ne sont pas configurés. Le parent choisit ses canaux dans l'onglet **Notifications** de son espace. Le traitement de la file se lance avec `npm run notifications:dispatch` et peut être exécuté par une tâche planifiée. Les préférences WhatsApp sont désactivées par défaut et aucun message n'est envoyé sans numéro et consentement.
+
+## Optimisation de la consommation de données (V7)
+
+- Compression HTTP conservée via `compression` (gzip/Brotli selon le navigateur et l'hébergeur).
+- Cache navigateur long pour images, polices et icônes ; cache 24 h pour CSS/JS ; HTML revalidé à chaque navigation.
+- Service worker `public/sw.js` : cache local des ressources statiques après leur première consultation.
+- Les routes `/api/`, les réponses d'authentification et les données personnelles ne sont jamais mises en cache.
+- Images de la vitrine au format WebP et chargement différé des images situées plus bas dans la page.
+
+Lorsqu'une nouvelle version modifie des ressources statiques, incrémenter `CACHE_VERSION` dans `public/sw.js` pour renouveler proprement le cache.

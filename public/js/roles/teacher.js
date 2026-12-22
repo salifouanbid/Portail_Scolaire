@@ -58,6 +58,7 @@ async function grades(root) {
   const sheet = $('#sheet', root);
   let dirty = new Map();
   let data = null;
+  let lastSelection = { asg: $('#asg', root).value, term: $('#term', root).value };
   const load = async () => {
     dirty = new Map();
     const a = currentAsg(root);
@@ -115,8 +116,21 @@ async function grades(root) {
       dirty.clear(); updateDirty();
     } catch (err) { errToast(err); }
   };
-  $('#asg', root).onchange = () => load().catch(errToast);
-  $('#term', root).onchange = () => load().catch(errToast);
+  const changeSelection = async () => {
+    const next = { asg: $('#asg', root).value, term: $('#term', root).value };
+    if (dirty.size && !(await confirmDialog(T('Des notes ne sont pas enregistrées. Abandonner ces modifications ?', 'Some grades are not saved. Discard these changes?'), { danger: true }))) {
+      $('#asg', root).value = lastSelection.asg;
+      $('#term', root).value = lastSelection.term;
+      return;
+    }
+    try { await load(); lastSelection = next; } catch (error) {
+      $('#asg', root).value = lastSelection.asg;
+      $('#term', root).value = lastSelection.term;
+      errToast(error);
+    }
+  };
+  $('#asg', root).onchange = changeSelection;
+  $('#term', root).onchange = changeSelection;
   await load();
 }
 
@@ -128,6 +142,8 @@ async function attendance(root) {
     <div class="card mb"><div class="row">${asgSelect()}<div class="field"><label>Date</label><input type="date" id="date" value="${todayStr()}" max="${todayStr()}"></div></div></div><div id="sheet"></div>`);
   const sheet = $('#sheet', root);
   let students = [];
+  let dirty = false;
+  let lastSelection = { asg: $('#asg', root).value, date: $('#date', root).value };
   const draw = () => {
     setHtml(sheet, h`<div class="card"><div class="actions mb"><button class="btn btn-sm" data-act="allp">✔ ${T('Tous présents', 'All present')}</button></div>
       <div class="table-wrap"><table><thead><tr><th>${T('Élève', 'Student')}</th><th>${T('Présence', 'Attendance')}</th><th></th></tr></thead><tbody>
@@ -142,23 +158,38 @@ async function attendance(root) {
   const load = async () => {
     const a = currentAsg(root);
     students = (await api('/teacher/attendance' + qs({ ...a, date: $('#date', root).value }))).students;
+    dirty = false;
     draw();
   };
   bind(sheet, {
-    set: (el) => { const s = students.find((x) => x.id === Number(el.dataset.sid)); s.status = s.status === el.dataset.st ? null : el.dataset.st; draw(); },
-    allp: () => { students.forEach((s) => { s.status = 'present'; }); draw(); },
+    set: (el) => { const s = students.find((x) => x.id === Number(el.dataset.sid)); s.status = s.status === el.dataset.st ? null : el.dataset.st; dirty = true; draw(); },
+    allp: () => { students.forEach((s) => { s.status = 'present'; }); dirty = true; draw(); },
     save: async () => {
       const a = currentAsg(root);
       const date = $('#date', root).value;
       try {
         const r = await saveWithQueue(`att:${a.class_id}:${a.subject_id}:${date}`, '/teacher/attendance', { ...a, date, entries: students.map((s) => ({ student_id: s.id, status: s.status })) });
         toast(r.queued ? T("Pas de connexion : l'appel est gardé et sera envoyé automatiquement.", 'No connection: the roll call is kept and will be sent automatically.') : T('Appel enregistré ✔', 'Roll call saved ✔'), r.queued ? 'info' : 'ok');
+        dirty = false;
         draw();
       } catch (e) { errToast(e); }
     },
   });
-  $('#asg', root).onchange = () => load().catch(errToast);
-  $('#date', root).onchange = () => load().catch(errToast);
+  const changeSelection = async () => {
+    const next = { asg: $('#asg', root).value, date: $('#date', root).value };
+    if (dirty && !(await confirmDialog(T("L'appel comporte des modifications non enregistrées. Les abandonner ?", 'The roll call has unsaved changes. Discard them?'), { danger: true }))) {
+      $('#asg', root).value = lastSelection.asg;
+      $('#date', root).value = lastSelection.date;
+      return;
+    }
+    try { await load(); lastSelection = next; } catch (error) {
+      $('#asg', root).value = lastSelection.asg;
+      $('#date', root).value = lastSelection.date;
+      errToast(error);
+    }
+  };
+  $('#asg', root).onchange = changeSelection;
+  $('#date', root).onchange = changeSelection;
   await load();
 }
 

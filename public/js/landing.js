@@ -6,7 +6,7 @@ import { api, T, h, setHtml, applyI18n, $, $$ } from './common.js';
 // Ton numéro WhatsApp professionnel, SANS le +, ni espaces (indicatif Bénin = 229).
 const WHATSAPP_NUMBER = '2290151793875'; // ⚠️ à remplacer par ton vrai numéro avant publication
 const WHATSAPP_MESSAGE = T(
-  "Bonjour, je m'intéresse au Portail Scolaire pour mon établissement. Pouvez-vous m'en dire plus ?",
+  "Bonjour, je m'intéresse au ÉduNexa pour mon établissement. Pouvez-vous m'en dire plus ?",
   "Hello, I'm interested in the School Portal for my school. Could you tell me more?"
 );
 
@@ -19,7 +19,7 @@ const PLANS = [
       T('Cahier de texte & portail parents', 'Class log & parents portal'), T('Page publique & actualités', 'Public page & news')] },
   { key: 'school', name: T('École', 'School'), limit: 400, monthly: 29900, featured: true,
     features: [T('Jusqu\u2019à 400 élèves', 'Up to 400 students'), T('Tout Starter, plus :', 'Everything in Starter, plus:'),
-      T('Alertes aux parents (WhatsApp prevu pas encore effectif)', 'Parent alerts (WhatsApp not done yet)'), T('Logo & bulletin personnalisés en developpement ', 'Custom logo & report card not done yet'),
+      T('Notifications par e-mail (si le service est configuré)', 'Email notifications (when the service is configured)'),
       T('Plusieurs administrateurs', 'Multiple administrators')] },
   { key: 'plus', name: T('Établissement+', 'School+'), limit: 800, monthly: 54900,
     features: [T('Jusqu\u2019à 800 élèves', 'Up to 800 students'), T('Tout École, plus :', 'Everything in School, plus:'),
@@ -64,19 +64,46 @@ api('/auth/me', { noRedirect: true }).then((r) => {
 const menuBtn = $('#menu-toggle');
 const navMenu = $('#nav-menu');
 if (menuBtn && navMenu) {
+  const closeMenu = () => {
+    navMenu.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-label', T('Ouvrir le menu', 'Open menu'));
+  };
   menuBtn.addEventListener('click', () => {
     const open = navMenu.classList.toggle('open');
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? T('Fermer le menu', 'Close menu') : T('Ouvrir le menu', 'Open menu'));
   });
-  // Referme le menu après un clic sur un lien (ancre de la page)
-  $$('a', navMenu).forEach((a) => a.addEventListener('click', () => navMenu.classList.remove('open')));
+  $$('a', navMenu).forEach((a) => a.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMenu(); });
+  document.addEventListener('click', (event) => {
+    if (navMenu.classList.contains('open') && !navMenu.contains(event.target) && !menuBtn.contains(event.target)) closeMenu();
+  });
+}
+
+// Repère la section visible pour donner un état actif aux liens de navigation.
+const sectionLinks = $$('.nav-links a[href^="#"]');
+if ('IntersectionObserver' in window && sectionLinks.length) {
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const active = sectionLinks.find((link) => link.getAttribute('href') === `#${entry.target.id}`);
+      if (!active) return;
+      sectionLinks.forEach((link) => link.removeAttribute('aria-current'));
+      active.setAttribute('aria-current', 'location');
+    });
+  }, { rootMargin: '-24% 0px -62% 0px', threshold: 0 });
+  sectionLinks.forEach((link) => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) sectionObserver.observe(target);
+  });
 }
 
 /* ==========================================================================
    Liens WhatsApp (nav, hero, CTA final, bouton flottant) — un seul endroit à modifier.
    ========================================================================== */
 const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
-['#wa-nav', '#wa-hero', '#wa-final', '#wa-float'].forEach((sel) => { const el = $(sel); if (el) el.href = waLink; });
+['#wa-nav', '#wa-hero', '#wa-final', '#wa-float', '#wa-footer'].forEach((sel) => { const el = $(sel); if (el) el.href = waLink; });
 
 /* ==========================================================================
    Calculateur : temps gagné estimé (indicatif, hypothèse affichée à l'écran)
@@ -135,3 +162,40 @@ $$('.lp-faq-item').forEach((item) => {
 /* Année du copyright, sans y penser chaque janvier */
 const yearEl = $('#year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+
+/* ==========================================================================
+   Micro-interactions — animations discrètes, sans stickers ni dépendances.
+   ========================================================================== */
+const publicRoot = document.querySelector('.public');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (publicRoot && !reduceMotion) {
+  publicRoot.classList.add('motion-ready');
+  const revealTargets = [
+    ...document.querySelectorAll('.lp-section, .lp-metrics, .lp-footer'),
+    ...document.querySelectorAll('.lp-problem, .lp-shot, .lp-plan, .lp-security .item')
+  ];
+  revealTargets.forEach((el) => el.classList.add('reveal-on-scroll'));
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+    revealTargets.forEach((el) => observer.observe(el));
+  } else {
+    revealTargets.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // Reflet lumineux très léger qui suit le pointeur sur les cartes.
+  document.querySelectorAll('.lp-problem, .lp-security .item, .lp-plan').forEach((card) => {
+    card.addEventListener('pointermove', (event) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--pointer-x', `${event.clientX - rect.left}px`);
+      card.style.setProperty('--pointer-y', `${event.clientY - rect.top}px`);
+    }, { passive: true });
+  });
+}

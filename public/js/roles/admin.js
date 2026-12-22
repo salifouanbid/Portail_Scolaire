@@ -18,15 +18,73 @@ function promptDialog(title, label, value = '') {
 const run = async (fn, okMsg) => { try { const r = await fn(); if (okMsg) toast(okMsg, 'ok'); return r; } catch (e) { errToast(e); return undefined; } };
 
 /* ---------- Tableau de bord ---------- */
-async function dashboard(root, { go }) {
-  const d = await api('/admin/dashboard');
-  const stat = (n, label, cls = '') => h`<div class="card stat ${cls}"><div class="num">${n}</div><div class="lbl">${label}</div></div>`;
-  setHtml(root, h`${head(T("Vue d'ensemble", 'Overview'))}
-    ${d.open_term ? h`<div class="notice info">${T('Période en cours :', 'Current term:')} <b>${d.open_term.name}</b></div>` : h`<div class="notice">${T("Aucune période ouverte. Ouvrez-en une dans « Périodes ».", 'No term is open. Open one in “Terms”.')}</div>`}
-    <div class="grid">${stat(d.students, T('Élèves', 'Students'))}${stat(d.teachers, T('Professeurs', 'Teachers'))}${stat(d.parents, T('Parents', 'Parents'))}${stat(d.classes, T('Classes', 'Classes'))}
-      ${stat(d.absences_today, T("Absents aujourd'hui", 'Absent today'), 'gold')}
-      <div class="card stat gold"><div class="num">${d.pending_justifications}</div><div class="lbl">${T('Justificatifs à valider', 'Justifications to review')}</div>${d.pending_justifications ? h`<button class="btn btn-sm mt" data-act="mon">${T('Voir', 'View')}</button>` : ''}</div></div>`);
-  bind(root, { mon: () => go('monitoring') });
+async function dashboard(root, { go, user }) {
+  const [d, analytics] = await Promise.all([api('/admin/dashboard'), api('/admin/dashboard/analytics')]);
+  const stat = (icon, n, label, note, cls = '') => h`<article class="admin-stat ${cls}">
+    <div class="admin-stat-top"><span class="admin-stat-icon" aria-hidden="true">${icon}</span><span class="admin-stat-note">${note}</span></div>
+    <div class="admin-stat-value">${n}</div><div class="admin-stat-label">${label}</div>
+  </article>`;
+  const quick = (key, icon, title, desc) => h`<button class="admin-quick" data-act="quick" data-key="${key}">
+    <span class="admin-quick-icon" aria-hidden="true">${icon}</span><span class="admin-quick-copy"><b>${title}</b><small>${desc}</small></span><span class="admin-quick-arrow" aria-hidden="true">→</span>
+  </button>`;
+  const firstName = user?.first_name || '';
+  const days = Array.from({ length: 7 }, (_, i) => { const date = new Date(); date.setDate(date.getDate() - (6 - i)); const key = `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`; return { key, label: date.toLocaleDateString(getLang() === 'fr' ? 'fr-FR' : 'en-US', { weekday: 'short' }) }; });
+  const attendanceMax = Math.max(1, ...days.map(day => analytics.attendance.filter(x => x.date === day.key).reduce((sum, x) => sum + Number(x.total), 0)));
+  const attendanceTotal = (day, status) => Number(analytics.attendance.find(x => x.date === day.key && x.status === status)?.total || 0);
+  const classMax = Math.max(1, ...analytics.classes.map(x => Number(x.total)));
+  const gradeMax = Math.max(1, ...analytics.grade_bands.map(x => Number(x.total)));
+  setHtml(root, h`<section class="admin-dashboard">
+    <header class="admin-welcome">
+      <div><div class="admin-eyebrow">${T('ESPACE DE PILOTAGE', 'SCHOOL MANAGEMENT')}</div>
+        <h1>${T('Bonjour', 'Welcome')}${firstName ? h` ${firstName}` : ''} <span aria-hidden="true">👋</span></h1>
+        <p>${T('Retrouvez ici les informations essentielles et les actions de gestion de votre établissement.', 'Find the key information and management actions for your school here.')}</p>
+      </div><div class="admin-welcome-mark" aria-hidden="true">✦</div>
+    </header>
+    <section class="admin-period ${d.open_term ? 'is-open' : 'is-closed'}">
+      <span class="admin-period-icon" aria-hidden="true">${d.open_term ? '◷' : '!'}</span>
+      <div class="admin-period-copy"><b>${d.open_term ? T('Période scolaire active', 'Active school term') : T('Aucune période scolaire ouverte', 'No active school term')}</b>
+        <span>${d.open_term ? d.open_term.name : T('Ouvrez une période pour permettre le suivi des activités scolaires.', 'Open a term to enable school activity tracking.')}</span></div>
+      <button class="btn btn-sm" data-act="terms">${d.open_term ? T('Gérer les périodes', 'Manage terms') : T('Ouvrir une période', 'Open a term')}</button>
+    </section>
+    <div class="admin-section-heading"><div><h2>${T('Vue générale', 'Overview')}</h2><p>${T('Effectifs et activité de votre établissement', 'School enrollment and activity')}</p></div></div>
+    <div class="admin-stats-grid">
+      ${stat('🎓', d.students, T('Élèves actifs', 'Active students'), T('Comptes actifs', 'Active accounts'))}
+      ${stat('👩‍🏫', d.teachers, T('Professeurs', 'Teachers'), T('Comptes actifs', 'Active accounts'))}
+      ${stat('👨‍👩‍👧', d.parents, T('Parents', 'Parents'), T('Comptes actifs', 'Active accounts'))}
+      ${stat('🏫', d.classes, T('Classes', 'Classes'), T('Structure scolaire', 'School structure'))}
+    </div>
+    <div class="admin-section-heading admin-analysis-heading"><div><h2>${T('Analyses de l’établissement', 'School analytics')}</h2><p>${T('Indicateurs calculés à partir des données enregistrées', 'Indicators calculated from recorded data')}</p></div></div>
+    <div class="admin-charts-grid">
+      <section class="admin-panel admin-chart-panel"><div class="admin-section-heading"><div><h2>${T('Assiduité sur 7 jours', 'Attendance over 7 days')}</h2><p>${T('Présences, absences et retards enregistrés', 'Recorded attendance, absences and lateness')}</p></div></div>
+        <div class="admin-legend"><span><i class="present"></i>${T('Présents','Present')}</span><span><i class="absent"></i>${T('Absents','Absent')}</span><span><i class="late"></i>${T('Retards','Late')}</span></div>
+        <div class="admin-bar-chart" role="img" aria-label="${T('Histogramme des présences, absences et retards sur les sept derniers jours','Attendance, absence and lateness chart for the last seven days')}">
+          ${days.map(day => { const p = attendanceTotal(day,'present'), a = attendanceTotal(day,'absent'), l = attendanceTotal(day,'late'); return h`<div class="admin-bar-group"><div class="admin-bar-value">${p+a+l}</div><div class="admin-bar-stack"><i class="present" style="height:${p / attendanceMax * 100}%" title="${p} ${T('présents','present')}"></i><i class="absent" style="height:${a / attendanceMax * 100}%" title="${a} ${T('absents','absent')}"></i><i class="late" style="height:${l / attendanceMax * 100}%" title="${l} ${T('retards','late')}"></i></div><small>${day.label}</small></div>`; })}
+        </div>
+      </section>
+      <section class="admin-panel admin-chart-panel"><div class="admin-section-heading"><div><h2>${T('Effectifs par classe', 'Students by class')}</h2><p>${T('Nombre d’élèves inscrits dans chaque classe', 'Number of students enrolled in each class')}</p></div></div>
+        <div class="admin-horizontal-bars">${analytics.classes.length ? analytics.classes.map(c => h`<div class="admin-hbar-row"><span title="${c.name}">${c.name}</span><div class="admin-hbar-track"><i style="width:${Number(c.total) / classMax * 100}%"></i></div><b>${c.total}</b></div>`) : h`<p class="admin-chart-empty">${T('Aucune classe enregistrée.','No classes recorded.')}</p>`}</div>
+      </section>
+      <section class="admin-panel admin-chart-panel"><div class="admin-section-heading"><div><h2>${T('Répartition des notes', 'Grade distribution')}</h2><p>${T('Nombre de notes par tranche sur 20', 'Number of grades by range out of 20')}</p></div></div>
+        <div class="admin-horizontal-bars grade-bars">${analytics.grade_bands.length ? analytics.grade_bands.map(g => h`<div class="admin-hbar-row"><span>${g.band}</span><div class="admin-hbar-track"><i style="width:${Number(g.total) / gradeMax * 100}%"></i></div><b>${g.total}</b></div>`) : h`<p class="admin-chart-empty">${T('Aucune note enregistrée pour le moment.','No grades recorded yet.')}</p>`}</div>
+      </section>
+    </div>
+    <div class="admin-lower-grid">
+      <section class="admin-panel"><div class="admin-section-heading"><div><h2>${T('Points de vigilance', 'Needs attention')}</h2><p>${T('Éléments qui peuvent nécessiter votre intervention', 'Items that may need your attention')}</p></div></div>
+        <div class="admin-alert-row"><span class="admin-alert-icon">📍</span><div><b>${d.absences_today} ${T("absence(s) aujourd'hui", 'absence(s) today')}</b><small>${T('Absences enregistrées pour la journée', 'Absences recorded today')}</small></div></div>
+        <div class="admin-alert-row"><span class="admin-alert-icon">📝</span><div><b>${d.pending_justifications} ${T('justificatif(s) en attente', 'pending justification(s)')}</b><small>${T('Demandes à examiner', 'Requests to review')}</small></div>
+          ${d.pending_justifications ? h`<button class="btn btn-sm" data-act="mon">${T('Examiner', 'Review')}</button>` : ''}</div>
+      </section>
+      <section class="admin-panel"><div class="admin-section-heading"><div><h2>${T('Accès rapides', 'Quick access')}</h2><p>${T('Les tâches de gestion les plus courantes', 'Common management tasks')}</p></div></div>
+        <div class="admin-quick-list">
+          ${quick('users', '👥', T('Gérer les utilisateurs', 'Manage users'), T('Élèves, professeurs et parents', 'Students, teachers and parents'))}
+          ${quick('structure', '🏫', T('Structure scolaire', 'School structure'), T('Classes, niveaux et matières', 'Classes, levels and subjects'))}
+          ${quick('monitoring', '🛡️', T('Suivi et discipline', 'Monitoring and discipline'), T('Présences et justificatifs', 'Attendance and justifications'))}
+          ${quick('announcements', '📣', T('Publier une information', 'Publish an update'), T('Actualités et événements', 'News and events'))}
+        </div>
+      </section>
+    </div>
+  </section>`);
+  bind(root, { mon: () => go('monitoring'), terms: () => go('terms'), quick: (el) => go(el.dataset.key) });
 }
 
 /* ---------- Utilisateurs ---------- */
