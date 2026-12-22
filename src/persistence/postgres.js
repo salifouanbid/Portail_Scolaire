@@ -49,14 +49,20 @@ function postgresConfig(env = process.env) {
   }
 
   let parsed;
-  try {
-    parsed = new URL(connectionString);
-  } catch (_) {
-    throw new Error('DATABASE_URL doit être une URL PostgreSQL valide');
-  }
-  if (!['postgres:', 'postgresql:'].includes(parsed.protocol)) {
-    throw new Error('DATABASE_URL doit utiliser le protocole postgres:// ou postgresql://');
-  }
+try {
+  parsed = new URL(connectionString);
+} catch (error) {
+  console.error('[DATABASE_URL] Échec de validation :', {
+    length: connectionString.length,
+    hasPostgresProtocol: /^postgres(?:ql)?:\/\//i.test(connectionString),
+    hasWhitespace: /\s/.test(connectionString),
+    hasQuotes: /["']/.test(connectionString),
+    malformedPercentEncoding: /%(?![0-9a-f]{2})/i.test(connectionString),
+    errorName: error?.name || 'UnknownError'
+  });
+
+  throw new Error('DATABASE_URL doit être une URL PostgreSQL valide');
+}
 
   // node-postgres peut laisser `sslmode=require` de l'URI remplacer l'objet
   // SSL fourni par le code. On le retire de l'URI : l'option ci-dessous reste
