@@ -87,17 +87,20 @@ app.get('/e/:code/connexion', (req, res) => res.sendFile(path.join(publicDir, 'l
 app.use(express.static(publicDir, {
   extensions: ['html'],
   setHeaders: (res, filePath) => {
-    // Les ressources statiques versionnées par le déploiement peuvent rester
-    // en cache : cela évite de retélécharger CSS, JS et images à chaque visite.
+    // CSS et JavaScript
     if (/\.(?:css|js)$/i.test(filePath)) {
-      // Les fichiers statiques sont également mis en cache côté navigateur et SW.
-      // Durée raisonnable car le service worker est versionné à chaque livraison.
       res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
-    } else if (/\.(?:webp|jpg|jpeg|png|svg|ico|woff2?)$/i.test(filePath)) {
-      // Images, icônes et polices : rarement modifiées, coûteuses en données mobiles.
+    }
+    // Favicon : revalidation systématique
+    else if (/favicon\.svg$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+    }
+    // Autres images, icônes et polices
+    else if (/\.(?:webp|jpg|jpeg|png|svg|ico|woff2?)$/i.test(filePath)) {
       res.setHeader('Cache-Control', 'public, max-age=2592000, stale-while-revalidate=604800');
-    } else if (/\.html$/i.test(filePath)) {
-      // Le HTML est revalidé pour récupérer rapidement les nouvelles versions.
+    }
+    // Pages HTML
+    else if (/\.html$/i.test(filePath)) {
       res.setHeader('Cache-Control', 'no-cache');
     }
   },
