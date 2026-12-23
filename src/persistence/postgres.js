@@ -49,18 +49,34 @@ function postgresConfig(env = process.env) {
   }
 
   let parsed;
+
 try {
   parsed = new URL(connectionString);
 } catch (error) {
-  console.error('[DATABASE_URL] Échec de validation :', {
-    length: connectionString.length,
-    hasPostgresProtocol: /^postgres(?:ql)?:\/\//i.test(connectionString),
-    hasWhitespace: /\s/.test(connectionString),
-    hasQuotes: /["']/.test(connectionString),
-    malformedPercentEncoding: /%(?![0-9a-f]{2})/i.test(connectionString),
-    errorName: error?.name || 'UnknownError',
+  const authorityMatch = connectionString.match(
+    /^postgres(?:ql)?:\/\/([^/?#]*)/i
+  );
+
+  const authority = authorityMatch?.[1] || '';
+  const atCount = (authority.match(/@/g) || []).length;
+  const hostPort = authority.slice(authority.lastIndexOf('@') + 1);
+
+  let hostPortValid = false;
+
+  try {
+    const testUrl = new URL(`postgresql://${hostPort}/`);
+    hostPortValid = Boolean(testUrl.hostname);
+  } catch (_) {
+    hostPortValid = false;
+  }
+
+  console.error('[DATABASE_URL] Diagnostic complémentaire :', {
     errorCode: error?.code || 'none',
-    errorMessage: error?.message || 'no message'
+    errorName: error?.name || 'UnknownError',
+    hasAuthority: Boolean(authority),
+    atCount,
+    hostPortValid,
+    hasHostPort: Boolean(hostPort)
   });
 
   throw new Error('DATABASE_URL doit être une URL PostgreSQL valide');
