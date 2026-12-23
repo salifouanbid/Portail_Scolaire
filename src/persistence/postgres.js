@@ -58,7 +58,9 @@ try {
     hasWhitespace: /\s/.test(connectionString),
     hasQuotes: /["']/.test(connectionString),
     malformedPercentEncoding: /%(?![0-9a-f]{2})/i.test(connectionString),
-    errorName: error?.name || 'UnknownError'
+    errorName: error?.name || 'UnknownError',
+    errorCode: error?.code || 'none',
+    errorMessage: error?.message || 'no message'
   });
 
   throw new Error('DATABASE_URL doit être une URL PostgreSQL valide');
