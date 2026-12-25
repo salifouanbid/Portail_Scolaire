@@ -48,6 +48,21 @@ router.get('/dashboard', ah(async (req, res) => {
   });
 }));
 
+
+/* ---------- Analyses du tableau de bord ---------- */
+router.get('/dashboard/analytics', ah(async (req, res) => {
+  const schoolId = S(req);
+  const today = new Date();
+  const start = new Date(today);
+  start.setDate(start.getDate() - 6);
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const startDate = iso(start);
+  const attendance = await db.many(`SELECT date, status, COUNT(*) AS total FROM attendance WHERE school_id = $1 AND date >= $2 GROUP BY date, status ORDER BY date`, [schoolId, startDate]);
+  const classes = await db.many(`SELECT c.name, COUNT(s.id) AS total FROM classes c LEFT JOIN students s ON s.class_id = c.id AND s.school_id = c.school_id WHERE c.school_id = $1 GROUP BY c.id, c.name ORDER BY c.name`, [schoolId]);
+  const gradeBands = await db.many(`SELECT CASE WHEN value < 5 THEN '0–4' WHEN value < 10 THEN '5–9' WHEN value < 12 THEN '10–11' WHEN value < 14 THEN '12–13' WHEN value < 16 THEN '14–15' ELSE '16–20' END AS band, CASE WHEN value < 5 THEN 1 WHEN value < 10 THEN 2 WHEN value < 12 THEN 3 WHEN value < 14 THEN 4 WHEN value < 16 THEN 5 ELSE 6 END AS position, COUNT(*) AS total FROM grades WHERE school_id = $1 GROUP BY band, position ORDER BY position`, [schoolId]);
+  res.json({ attendance, classes, grade_bands: gradeBands });
+}));
+
 /* ---------- Référentiel : niveaux, séries, matières ---------- */
 function simpleCrud(route, table, order) {
   router.get(`/${route}`, ah(async (req, res) => {

@@ -5,6 +5,16 @@ const root = path.join(__dirname, '..');
 const isProd = process.env.NODE_ENV === 'production';
 const isVercel = process.env.VERCEL === '1' || Boolean(process.env.VERCEL_ENV);
 
+const databaseUrl = String(process.env.DATABASE_URL || '').trim();
+
+// Vercel utilise un système de fichiers éphémère : SQLite dans /tmp ferait
+// disparaître les données à la prochaine instance/redéploiement. En production,
+// on refuse donc de démarrer sans base PostgreSQL persistante au lieu de donner
+// l'impression trompeuse que l'application fonctionne normalement.
+if (isVercel && isProd && !databaseUrl) {
+  throw new Error('DATABASE_URL est obligatoire sur Vercel en production : configurez une base PostgreSQL persistante.');
+}
+
 const config = {
   root,
   isProd,
@@ -17,7 +27,7 @@ const config = {
   // Ce repli évite le crash de démarrage en attendant la bascule PostgreSQL.
   dbPath: process.env.DB_PATH || (isVercel ? '/tmp/portail.db' : path.resolve(root, './data/portail.db')),
   dbDriver: process.env.DB_DRIVER || 'auto',
-  databaseUrl: String(process.env.DATABASE_URL || '').trim(),
+  databaseUrl,
   databaseProvider: process.env.DB_PROVIDER || (process.env.DATABASE_URL ? 'postgres' : 'sqlite'),
   uploadDir: process.env.UPLOAD_DIR || (isVercel ? '/tmp/portail-uploads' : path.resolve(root, './uploads')),
   cookieSecure:

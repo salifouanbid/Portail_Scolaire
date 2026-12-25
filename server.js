@@ -59,6 +59,13 @@ app.get('/healthz', async (req, res) => {
 });
 
 /* ---------- API ---------- */
+// Les réponses API peuvent contenir des informations scolaires personnelles.
+// Elles ne doivent jamais être conservées dans un cache navigateur ou intermédiaire.
+app.use('/api', (req, res, next) => {
+  res.set('Cache-Control', 'no-store, private');
+  res.set('Pragma', 'no-cache');
+  next();
+});
 app.use('/api', rateLimit({ windowMs: 60 * 1000, limit: 600, standardHeaders: true, legacyHeaders: false, message: { error: 'Trop de requêtes' } }));
 app.use('/api', mw.csrfHeader);
 
@@ -80,18 +87,21 @@ app.get('/e/:code/connexion', (req, res) => res.sendFile(path.join(publicDir, 'l
 app.use(express.static(publicDir, {
   extensions: ['html'],
   setHeaders: (res, filePath) => {
-    // Les ressources statiques versionnées par le déploiement peuvent rester
-    // en cache : cela évite de retélécharger CSS, JS et images à chaque visite.
+    // CSS et JavaScript
     if (/\.(?:css|js)$/i.test(filePath)) {
-      // CSS/JS non versionnés : cache court (5 min) puis revalidation (ETag, 304 si inchangé) :
-      // rapide pour les visiteurs, mais un correctif arrive en quelques minutes au lieu de 7 jours.
-      res.setHeader('Cache-Control', 'public, max-age=300, must-revalidate');
-    } else if (/\.(?:webp|jpg|jpeg|png|svg|ico|woff2?)$/i.test(filePath)) {
-      res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
-    } else if (/\.html$/i.test(filePath)) {
-      // Les pages HTML restent revalidables afin de prendre immédiatement les
-      // changements de navigation après un nouveau déploiement.
-      res.setHeader('Cache-Control', 'public, max-age=300, must-revalidate');
+      res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+    }
+    // Favicon : revalidation systématique
+    else if (/favicon\.svg$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+    }
+    // Autres images, icônes et polices
+    else if (/\.(?:webp|jpg|jpeg|png|svg|ico|woff2?)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=2592000, stale-while-revalidate=604800');
+    }
+    // Pages HTML
+    else if (/\.html$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'no-cache');
     }
   },
 }));
