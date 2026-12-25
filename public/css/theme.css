@@ -88,3 +88,27 @@ select option { background: #fff; color: var(--text); }
 
 .navbar, .sidebar { color: var(--text); }
 .navbar .brand .name, .sidebar .brand .name { color: #eaf1ec; }
+
+
+/* Correction du contraste des champs dans la sidebar */
+.sidebar input,
+.sidebar select,
+.sidebar textarea {
+  background: #ffffff;
+  color: #15251e;
+  border: 1px solid #cbd5e1;
+}
+
+.sidebar input::placeholder,
+.sidebar textarea::placeholder {
+  color: #64748b;
+  opacity: 1;
+}
+
+.sidebar input:focus,
+.sidebar select:focus,
+.sidebar textarea:focus {
+  border-color: #0f5c3e;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(15, 92, 62, 0.15);
+}
